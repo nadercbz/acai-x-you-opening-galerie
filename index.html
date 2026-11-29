@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Açaí x You Opening Galerie</title>
+<style>
+:root{
+  --bg:#12091a; --bg2:#1c1027; --card:#21132e; --line:#3a2650;
+  --text:#f6f0fb; --mute:#b9a7c9; --lila:#b56cff; --lime:#c9f25c; --gelb:#ffde3c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Avenir Next","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(1200px 600px at 10% -10%,#3b1a5a 0%,transparent 60%),radial-gradient(900px 500px at 110% 0%,#1f3a12 0%,transparent 55%),var(--bg)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px 80px}
+header{padding:48px 0 28px}
+.kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);font-weight:700}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.02;font-weight:800;margin:10px 0 14px;letter-spacing:-.02em}
+h1 span{color:var(--lila)}
+.intro{color:var(--mute);max-width:720px;font-size:17px;line-height:1.55}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--mute)}
+.stat b{color:var(--text)}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 26px;position:sticky;top:0;z-index:5;padding:12px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.filter button{appearance:none;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:600 14px/1 inherit;padding:11px 16px;border-radius:999px;cursor:pointer;transition:.15s}
+.filter button:hover{border-color:var(--lila)}
+.filter button[aria-pressed=true]{background:var(--lila);border-color:var(--lila);color:#16081f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#5b3a7c}
+.vid{position:relative;aspect-ratio:9/16;background:#000;cursor:pointer}
+.vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.65))}
+.vid .play i{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.vid .play i::before{content:"";margin-left:5px;border-left:20px solid #16081f;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.badge{position:absolute;top:12px;left:12px;font:700 11px/1 inherit;letter-spacing:.08em;text-transform:uppercase;padding:7px 9px;border-radius:8px;background:rgba(18,9,26,.8);backdrop-filter:blur(6px)}
+.badge.meta{color:var(--lime)} .badge.dji{color:var(--gelb)} .badge.mix{color:#ffb4f0}
+.dur{position:absolute;top:12px;right:12px;font:700 12px/1 inherit;padding:7px 9px;border-radius:8px;background:rgba(18,9,26,.8)}
+.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.nr{font:700 12px/1 inherit;color:var(--lila);letter-spacing:.06em}
+.titel{font-size:17px;font-weight:750;line-height:1.25}
+.hook{font-size:14px;color:var(--mute);line-height:1.4}
+.dl{margin-top:auto;padding-top:10px;font-size:13px;font-weight:600;color:var(--lime);text-decoration:none}
+.dl:hover{text-decoration:underline}
+footer{margin-top:56px;color:var(--mute);font-size:13px;line-height:1.6;border-top:1px solid var(--line);padding-top:20px}
+@media (max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.info{padding:10px 12px 12px}.titel{font-size:15px}.hook{display:none}.vid .play i{width:48px;height:48px}.badge{font-size:9px;padding:5px 6px;top:8px;left:8px}.dur{font-size:10px;padding:5px 6px;top:8px;right:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Açaí x You · Spandau Arcaden</div>
+    <h1>Opening <span>Galerie</span></h1>
+    <p class="intro">Alle Social Videos vom Eröffnungstag am 27.11.2026, geschnitten für TikTok und Instagram. 9:16, mit Hook, Untertiteln, gemastertem Ton und Farblook. Gedreht mit der DJI Osmo und der Meta Brille (POV).</p>
+    <div class="stats" id="stats"></div>
+  </header>
+  <nav class="filter" id="filter" aria-label="Filter"></nav>
+  <main class="grid" id="grid"></main>
+  <footer>Interne Vorschau von Shuto Crew für Açaí x You. Nicht öffentlich gelistet. Videos in Handy Qualität, Masterdateien in voller Qualität liegen im Projekt.</footer>
+</div>
+<script>
+const VIDEOS = [
+  {id:"01_Und_das_ist_umsonst", titel:"Und das ist umsonst?", hook:"Sie dachte, es gibt was umsonst", kam:"mix", dauer:30},
+  {id:"04_Erstes_Mal_Acai", titel:"Erstes Mal Açaí", hook:"Zum ersten Mal Açaí. Ehrliche Reaktion", kam:"dji", dauer:20},
+  {id:"05_Was_hast_du_drauf", titel:"Was hast du drauf?", hook:"Jeder baut seine Bowl anders", kam:"dji", dauer:28},
+  {id:"07_Schlange_bis_ins_Edeka", titel:"Schlange bis ins Edeka", hook:"Eröffnung: Die Schlange ging bis ins Edeka", kam:"dji", dauer:35},
+  {id:"12_POV_So_entsteht_deine_Bowl", titel:"So entsteht deine Bowl", hook:"POV: So entsteht deine Açaí Bowl", kam:"meta", dauer:30},
+  {id:"13_POV_So_voll_war_die_Eroeffnung", titel:"So voll war die Eröffnung", hook:"POV: So voll war unsere Eröffnung", kam:"meta", dauer:30},
+  {id:"14_POV_Ich_frag_die_ersten_Kunden", titel:"Die ersten Kunden", hook:"POV: Ich frag die ersten Kunden aus", kam:"meta", dauer:33}
+];
+const LABEL = {meta:"Meta POV", dji:"DJI", mix:"DJI+Meta"};
+const FILTER = [["alle","Alle"],["dji","DJI"],["meta","Meta POV"],["mix","DJI + Meta"]];
+const grid = document.getElementById("grid"), nav = document.getElementById("filter");
+const sek = VIDEOS.reduce((s,v)=>s+v.dauer,0);
+document.getElementById("stats").innerHTML =
+  `<div class="stat"><b>${VIDEOS.length}</b> Videos</div><div class="stat"><b>${Math.floor(sek/60)}:${String(sek%60).padStart(2,"0")}</b> Minuten gesamt</div><div class="stat"><b>${VIDEOS.filter(v=>v.kam==="meta").length}</b> Meta POV</div>`;
+function dauer(s){return `0:${String(s).padStart(2,"0")}`}
+function karten(f){
+  grid.innerHTML = "";
+  VIDEOS.filter(v=>f==="alle"||v.kam===f).forEach(v=>{
+    const nr = v.id.slice(0,2);
+    const el = document.createElement("article");
+    el.className = "card";
+    el.innerHTML = `
+      <div class="vid" role="button" tabindex="0" aria-label="${v.titel} abspielen">
+        <img src="poster/${v.id}.jpg" alt="" loading="lazy">
+        <div class="play"><i></i></div>
+        <span class="badge ${v.kam}">${LABEL[v.kam]}</span>
+        <span class="dur">${dauer(v.dauer)}</span>
+      </div>
+      <div class="info">
+        <div class="nr">VIDEO ${nr}</div>
+        <div class="titel">${v.titel}</div>
+        <div class="hook">${v.hook}</div>
+        <a class="dl" href="videos/${v.id}.mp4" download>Herunterladen</a>
+      </div>`;
+    const box = el.querySelector(".vid");
+    const start = ()=>{
+      if (box.querySelector("video")) return;
+      document.querySelectorAll(".vid video").forEach(x=>x.pause());
+      const vid = document.createElement("video");
+      vid.src = `videos/${v.id}.mp4`; vid.poster = `poster/${v.id}.jpg`;
+      vid.controls = true; vid.playsInline = true; vid.autoplay = true; vid.preload = "auto";
+      vid.addEventListener("play", ()=>document.querySelectorAll(".vid video").forEach(x=>{ if(x!==vid) x.pause(); }));
+      box.innerHTML = ""; box.appendChild(vid); box.style.cursor = "default";
+    };
+    box.addEventListener("click", start);
+    box.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); start(); }});
+    grid.appendChild(el);
+  });
+}
+FILTER.forEach(([k,t],i)=>{
+  const b = document.createElement("button");
+  b.textContent = t; b.setAttribute("aria-pressed", i===0);
+  b.onclick = ()=>{ nav.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); karten(k); };
+  nav.appendChild(b);
+});
+karten("alle");
+</script>
+</body>
+</html>
